@@ -162,7 +162,7 @@ const H = {
   BEAR: ['Chateau De Bear', 'Nakhon Sawan', 1074, 'без завтрака, Agoda', 'Google 4,7 (2 500)'],
   CHIC: ['42C The Chic Hotel', 'Nakhon Sawan, 4 звезды, бассейн', 1490, 'на сайте отеля, завтрак уточнить', 'Google 4,4 (1 400)'],
   HOPNS: ['HOP INN Nakhon Sawan', 'Nakhon Sawan, центр', 1200, 'завтрак уточнить', 'Google 4,5 (1 700)'],
-  VIYA: ['Viya Lodge', 'Старый город, ≈400 м до Tha Phae Gate', 1509, 'без завтрака, Agoda', 'Google 4,4 (198)'],
+  VIYA: ['Viya Lodge', 'Старый город, ≈400 м до Tha Phae Gate', 1617, 'без завтрака, с налогами', 'Google 4,4 (198)'],
   WUALAI: ['Hotel De Wualai', 'Улица Wualai, 1,6 км до Tha Phae Gate, бассейн', 2184, 'без завтрака, с отменой', 'Booking 8,7 (1 741)'],
   RICEB: ['Rice Barn And Rooms', 'Hang Dong, 22 мин до Старого города', 1039, 'без завтрака, Agoda', 'Booking 9,1 (192)'],
   COUNTRY: ['Country Retreat', 'Mae Rim, среди рисовых полей', 1905, 'без завтрака, Agoda', 'Google 4,7 (152)'],
@@ -182,7 +182,7 @@ const WHY = {
   uthai: 'Последний день короче, но без лесных храмов.',
 };
 const pick = { mid: 'LITE', city: 'VIYA', rim: 'COUNTRY', saket: 'MOMME', kpp: 'HOPINN', uthai: 'BRAB', ...store.get('pick6', { ...store.get('pick5', {}), mid: 'LITE' }) };
-const booked = store.get('booked', {});
+const booked = { 'LITE-2-3': true, 'VIYA-3-5': true, ...store.get('booked', {}) };
 $('ut').checked = store.get('ut', false);
 const stays = () => [['mid', 2, 3], ['city', 3, 5], ['rim', 5, 7], ['saket', 7, 9], [$('ut').checked ? 'uthai' : 'kpp', 9, 10]]
   .map(([g, a, b]) => ({ g, a, b, n: b - a, id: pick[g], key: `${pick[g]}-${a}-${b}` }));
@@ -195,7 +195,7 @@ const NOTE = {
   LITE: 'Бесплатная парковка, кондиционер, холодильник. Тариф на Agoda невозвратный, в номере две односпальные кровати.',
   BEAR: 'Кондиционер, ресторан, бесплатная парковка. Завтрак по желанию около 100 THB, с 6 утра.',
   CHIC: 'Кондиционер, ресторан, бесплатная парковка. На Agoda 1 908 THB.',
-  VIYA: 'Кондиционер, ресторан, бесплатная парковка. Бесплатная отмена до 2 января. На странице выставьте даты 3–5 января.',
+  VIYA: 'Кондиционер, ресторан, бесплатная парковка. Бесплатная отмена по 2 января включительно.',
   WUALAI: 'Заселяют до 18:00. Невозвратный тариф 2 075 THB.',
   COUNTRY: 'Бунгало с кондиционером, солёный бассейн, ресторан, бесплатная парковка. На Agoda бесплатная отмена до 28 декабря, на Booking 1 978 THB.',
   BANT: 'Кондиционер и бесплатная парковка. Бесплатная отмена до 28 декабря.',
